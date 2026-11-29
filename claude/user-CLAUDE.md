@@ -29,11 +29,13 @@
 
 未commitの変更がある場合はcommitする
 
-### ステップ2: /code-review スキル
+### ステップ2: /simplify と /code-review スキル
 
-1. Skill ツール経由で `skill: "code-review"` を呼ぶ
-2. 指摘箇所について対応を検討
-3. 対応必要と判断した箇所について対応しcommitする
+1. Skill ツール経由で `skill: "simplify"` を呼び、適用された修正を確認して commit する
+2. Skill ツール経由で `skill: "code-review"` を呼ぶ
+   - simplify の修正で入ったバグも拾えるよう、simplify の後に実行する
+3. 指摘箇所について対応を検討
+4. 対応必要と判断した箇所について対応しcommitする
 
 ### ステップ3: run-local-review Skillでのレビュー
 
