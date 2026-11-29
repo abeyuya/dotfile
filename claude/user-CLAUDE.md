@@ -29,11 +29,12 @@
 
 未commitの変更がある場合はcommitする
 
-### ステップ2: /code-review スキル
+### ステップ2: /simplify と /code-review スキル
 
-1. Skill ツール経由で `skill: "code-review"` を呼ぶ
-2. 指摘箇所について対応を検討
-3. 対応必要と判断した箇所について対応しcommitする
+Skill ツール経由で次を順に呼び、両方の修正をまとめて commit する。
+
+1. `skill: "simplify"`: ベースブランチとの差分を対象に修正を適用する。トークン節約のため、ステップ4 の 2 周目以降は実行しない。利用できない場合は飛ばして良い
+2. `skill: "code-review"`: 指摘を検討し、対応が必要な箇所を修正する。simplify の未 commit の修正で入ったバグも拾うため simplify の後に実行する
 
 ### ステップ3: run-local-review Skillでのレビュー
 
@@ -50,7 +51,7 @@
 
 ### ステップ4: レビューの終了
 
-- 「指摘ゼロ」または「残った指摘すべてについてユーザーと合意済み」の状態になるまでステップ2と3を上限3回まで繰り返す。
+- 「指摘ゼロ」または「残った指摘すべてについてユーザーと合意済み」の状態になるまでステップ2と3を上限3回まで繰り返す。指摘は code-review と run-local-review のものだけを数える (simplify の修正は数えない)。
 - その状態に達してから `git push -u origin <branch>` を実行する。
   - main / master / リリースブランチへの直 pushは禁止
   - `--force` / `--force-with-lease` / 履歴改変 (rebase / amend after push) を伴う pushは禁止
