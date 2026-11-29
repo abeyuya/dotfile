@@ -31,11 +31,10 @@
 
 ### ステップ2: /simplify と /code-review スキル
 
-1. Skill ツール経由で `skill: "simplify"` を呼び、適用された修正を確認して commit する
-2. Skill ツール経由で `skill: "code-review"` を呼ぶ
-   - simplify の修正で入ったバグも拾えるよう、simplify の後に実行する
-3. 指摘箇所について対応を検討
-4. 対応必要と判断した箇所について対応しcommitする
+Skill ツール経由で次を順に呼び、両方の修正をまとめて commit する。
+
+1. `simplify`: 修正を適用する。トークン節約のため、ステップ4 の 2 周目以降は実行しない
+2. `code-review`: 指摘を検討し、対応が必要な箇所を修正する。simplify の修正で入ったバグも拾うため simplify の後に実行する
 
 ### ステップ3: run-local-review Skillでのレビュー
 
