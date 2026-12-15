@@ -82,19 +82,21 @@ with (agents_home / ".dotfile-codex-setup.lock").open("a") as lock:
             )
             staged.rename(package)
 
-    if updated != original:
-        instructions.parent.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(prefix=".setup-", dir=instructions.parent) as temp:
-            staged = Path(temp) / instructions.name
-            if instructions.exists():
-                shutil.copy2(instructions, staged)
-            staged.write_bytes(updated.encode("utf-8"))
-            os.replace(staged, instructions)
-
     with TemporaryDirectory(prefix=".setup-", dir=skills_home) as temp:
         staged_link = Path(temp) / skill_link.name
         staged_link.symlink_to(package.resolve(), target_is_directory=True)
-        os.replace(staged_link, skill_link)
+        if updated == original:
+            os.replace(staged_link, skill_link)
+        else:
+            instructions.parent.mkdir(parents=True, exist_ok=True)
+            with TemporaryDirectory(prefix=".setup-", dir=instructions.parent) as rules_dir:
+                staged = Path(rules_dir) / instructions.name
+                if instructions.exists():
+                    shutil.copy2(instructions, staged)
+                staged.write_bytes(updated.encode("utf-8"))
+                # Publish the skills first so newly active rules can refer to them.
+                os.replace(staged_link, skill_link)
+                os.replace(staged, instructions)
 
 print(f"Codex Cloud rules: {instructions}")
 print(f"Codex Cloud PR skills: {skill_link} ({revision})")
