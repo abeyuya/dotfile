@@ -58,6 +58,9 @@ Skill ツール経由で次を順に呼び、両方の修正をまとめて comm
 
 ## PRの作成
 
+- 実装・修正を依頼されたら、完了後は追加の指示を待たずに、commit、push 前のローカルレビュー、作業ブランチへの push、ドラフトPRの作成まで進める。同じブランチに open なPRがあれば更新する。
+- 質問・調査・レビューのみの依頼や、commit までなど作業範囲の指定がある場合は、その範囲で止める。
+
 - .github/pull_request_template.md 等があればそのテンプレートに従ってPRを作成する
   - PRのフォーマット指示が何もない場合 `pr-template` skill (Skill ツール経由で `skill: "pr-template"`、plugin 経由では `pr-create:pr-template`) を利用する
   - PR 本文に図 (mermaid / 画像) を載せるときは `pr-diagrams` skill (Skill ツール経由で `skill: "pr-diagrams"`、plugin 経由では `pr-create:pr-diagrams`) の手順に従う
