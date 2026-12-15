@@ -43,7 +43,7 @@ ln -s ./Documents/dev/dotfile/zsh/.zshrc .zshrc
 
 セットアップには Bash、Git、Python 3 と `github.com` へのアクセスが必要です。
 [共通ルール](codex/AGENTS.md) はクラウド環境の Codex ホームに追記します。
-再実行時は管理対象のブロックだけを更新します。既存の `AGENTS.override.md` が空でなければそちらに追加します。
+再実行時は管理対象のブロックだけを更新します。既存の `AGENTS.override.md` に指示があればそちらに追加します。
 PR スキルは [abeyuya/skills](https://github.com/abeyuya/skills) の固定コミットから、テンプレートや補助ファイルごとクラウド環境の `~/.agents/skills/` に登録します。
 PR の作成・監視・レビュー委譲で使う GitHub アクセスやツールは、タスクの環境設定に従います。
 

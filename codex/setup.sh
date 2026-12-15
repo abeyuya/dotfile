@@ -38,7 +38,7 @@ with (agents_home / ".dotfile-codex-setup.lock").open("a") as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
     # Codex gives a non-empty global override priority over AGENTS.md.
     instructions = codex_home / "AGENTS.override.md"
-    if not instructions.is_file() or not instructions.stat().st_size:
+    if not instructions.is_file() or not instructions.read_text(encoding="utf-8").strip():
         instructions = codex_home / "AGENTS.md"
     instructions = instructions.resolve()
     original = instructions.read_bytes().decode("utf-8") if instructions.exists() else ""
