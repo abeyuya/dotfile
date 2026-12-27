@@ -62,10 +62,10 @@ PR のベースブランチ (PR 作成前は作成予定のベースブランチ
 - 実装・修正を依頼されたら、完了後は追加の指示を待たずに、commit、push 前のローカルレビュー、作業ブランチへの push、ドラフトPRの作成まで進める。同じブランチに open なPRがあれば更新する。
 - 質問・調査・レビューのみの依頼や、commit までなど作業範囲の指定がある場合は、その範囲で止める。
 
-- .github/pull_request_template.md 等があればそのテンプレートに従ってPRを作成する
-  - PRのフォーマット指示が何もない場合 `pr-template` skill を利用する
-  - PR 本文に図 (mermaid / 画像) を載せるときは `pr-diagrams` skill の手順に従う
-  - UI の変更を含む作業では、UI を変更する前 (before の撮影)、PR を作るとき、push 後に description を更新するときに `pr-screenshots` skill の手順に従い、before / after のスクリーンショット・動画を載せる (添付済みの画像を消さない更新の仕方も skill にある)
+- PR の新規作成時と本文の更新時 (追加 push 後を含む) は、プロジェクト独自の PR テンプレートがある場合も、次の 2 つの skill を必ず読む。
+  - `pr-template` skill で本文の構成を決める。
+  - `pr-diagrams` skill で PR 全体の差分から図の要否を毎回判断する。該当する図は追加の指示を待たずに掲載・更新し、投稿後に本文を再取得して確認する。
+- UI の変更を含む作業では、UI を変更する前 (before の撮影)、PR を作るとき、push 後に description を更新するときに `pr-screenshots` skill の手順に従い、before / after のスクリーンショット・動画を載せる (添付済みの画像を消さない更新の仕方も skill にある)
 - **PR は必ず draft で作成する**
   - `gh pr create` を実行する際は **必ず** `--draft` フラグを付ける (例: `gh pr create --draft --title ... --body ...`)。
 - PR を作成したら、確認なしで監視を開始すること
